@@ -14,7 +14,8 @@
 
         body {
             font-family: 'Montserrat', sans-serif;
-            background-color: #000;
+            /* Agora o fundo como um todo é preenchido pela cor da marca */
+            background: radial-gradient(circle at center, var(--bg-accent) 0%, var(--bg-dark) 100%);
             margin: 0;
             padding: 0;
             display: flex;
@@ -22,22 +23,6 @@
             justify-content: center;
             min-height: 100vh;
             overflow: hidden;
-        }
-
-        /* Proporção 6x2 (3:1) otimizada para painéis de CRM */
-        .kommo-canvas {
-            width: 90vw;
-            height: 30vw; /* Proporção 3:1 */
-            max-width: 1200px;
-            max-height: 400px;
-            position: relative;
-            background: radial-gradient(circle at center, var(--bg-accent) 0%, var(--bg-dark) 100%);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            border-radius: 8px;
-            overflow: hidden;
-            box-shadow: 0 20px 50px rgba(0,0,0,0.5);
         }
 
         .content-wrapper {
@@ -77,7 +62,7 @@
             animation: bounce 2s infinite ease-in-out;
         }
 
-        /* Vinheta suave */
+        /* Vinheta suave que agora cobre a tela inteira */
         .vignette {
             position: absolute;
             top: 0; left: 0; width: 100%; height: 100%;
@@ -88,31 +73,30 @@
 </head>
 <body>
 
-    <div class="kommo-canvas">
-        <div class="vignette"></div>
+    <!-- Fundo unificado -->
+    <div class="vignette"></div>
 
-        <div class="content-wrapper">
-            
-            <!-- Título Principal em 3 linhas conforme a nova imagem -->
-            <h1 class="text-huge text-4xl sm:text-5xl md:text-6xl lg:text-7xl">
-                IMERSÃO<br>
-                ELITE DE<br>
-                VENDAS
-            </h1>
+    <div class="content-wrapper">
+        
+        <!-- Mantendo o título principal e o tamanho das letras -->
+        <h1 class="text-huge text-4xl sm:text-5xl md:text-6xl lg:text-7xl">
+            IMERSÃO<br>
+            ELITE DE<br>
+            VENDAS
+        </h1>
 
-            <!-- Subtexto -->
-            <p class="subtext text-[8px] sm:text-[10px] md:text-[12px]">
-                ESPECIALISTA EM VENDAS AUTOMOTIVAS
-            </p>
+        <!-- Mantendo o subtexto -->
+        <p class="subtext text-[8px] sm:text-[10px] md:text-[12px]">
+            ESPECIALISTA EM VENDAS AUTOMOTIVAS
+        </p>
 
-            <!-- Seta Minimalista -->
-            <div class="text-white animate-bounce-slow">
-                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
-                    <path d="m6 9 6 6 6-6"/>
-                </svg>
-            </div>
-
+        <!-- Seta Minimalista na mesma posição -->
+        <div class="text-white animate-bounce-slow">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                <path d="m6 9 6 6 6-6"/>
+            </svg>
         </div>
+
     </div>
 
 </body>
